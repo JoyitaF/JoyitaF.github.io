@@ -32,30 +32,27 @@ CMB@CU, Chulalongkorn University, Bangkok
 
 Two things can look unrelated until you find the subspace they share. I look for that in protein motion, and everywhere else. Right now that means helping adaptive molecular dynamics choose the right sampling strategy (MSc, [CMB@CU](https://cmbcu.github.io/), Chulalongkorn) and checking how much of GPCR motion AlphaFold2 really captures.
 
-**Interests:** machine learning for molecular systems · molecular-dynamics sampling and evaluation · protein conformational dynamics · computational structural biology
+**Interests:** AI and mathematical methods for AI · computational biology · molecular dynamics · quantum approaches to biological systems
 
 ## News
 
-> **Nov 2026** · Big news! My preprint is submitted to bioRxiv!
-> Want to take a look at the code and data?
-> [Preprint](#) [Code](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [Data](https://doi.org/10.5281/zenodo.24592084)
-
-> **Dec 2026** · I'm heading to Osaka!
-> I'll be a graduate exchange student at The University of Osaka's Graduate School of Engineering, in the OUICP programme in Advanced Industrial Biotechnology, from Dec 2026 to Aug 2027.
+> **Dec 2026** · I'm going to Osaka in summer 2027 for my exchange certificate program at Osaka University! UOsaka ASEAN Campus Scholarship: JPY 150,000.
 > [About OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)
 
+> **Nov 2026** · Preprint submitted to bioRxiv! AlphaFold2 recovers selected GPCR motion features but misses the conformational distributions that molecular dynamics samples.
+> Want to take a look?
+> [Preprint](#) [Code](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [Data](https://doi.org/10.5281/zenodo.24592084)
+
 > **Oct 2026** · New paper in Receptors!
-> With Ben Cummins and Christina Fragel, we looked at how precise AI co-folded GPCR structures need to be for ligand-specific elastic network dynamics.
+> It asks how structurally precise AI co-folded GPCR models need to be to reproduce ligand-specific elastic network dynamics.
 > [Paper](https://doi.org/10.3390/receptors5040032)
 
-- **Oct 2026** · Presented my MSc thesis proposal on adaptive molecular dynamics.
 - **Jul 2026** · Awarded the [Chula LINK Scholarship](https://www.chula.ac.th/en/news/298837/) (full tuition and living stipend).
-- **Jun 2026** · Our GPCR project began at [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/) (National University of Singapore), which I attended on a workshop scholarship.
-- **2026** · Selected as a final candidate for the UOsaka ASEAN Campus Scholarship for summer 2027.
+- **Jun 2026** · Attended [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/) in Singapore on a workshop scholarship, where our GPCR project started.
 - **Jan 2026** · Started my MSc at Chulalongkorn University.
 - **Sep 2025** · BSc in Computer Science conferred by Independent University, Bangladesh ([graduate list, p. 115](https://iub.ac.bd/document/26th-convocation_graduate-list-compressed-68c546c1-ca7d-4d2b-be9f-6797902e5487.pdf#page=115)).
-- **Aug 2025** · Organized the IUB–SimpliSolve AI Innovators Talent Hunt 2025, a recommendation challenge for ~100 students.
-- **2025** · Promoted to Data Scientist at SimpliSolve.
+- **Dec 2025** · Organized the IUB–SimpliSolve AI Innovators Talent Hunt 2025, a recommendation challenge for ~100 students.
+- **Sep 2025** · Promoted to Data Scientist at SimpliSolve.
 - **Jun 2025** · Joined [SimpliSolve](https://simplisolve.us/)'s R&D team as a Junior Data Scientist.
 - **Feb 2025** · Started a genomics internship at Genereveal.
 - **Sep 2024** · Presented my first-author [paper](https://doi.org/10.1109/ICMLC63072.2024.10935113) at ICMLC 2024 in Miyazaki, Japan.
@@ -63,23 +60,6 @@ Two things can look unrelated until you find the subspace they share. I look for
 - **2024** · Named to the Vice Chancellor's List and Dean's Merit List at IUB.
 - **2022** · Named to the Dean's Merit List at IUB.
 - **Sep 2019** · Started my BSc at IUB on an Undergraduate Merit Scholarship.
-
-## Research
-
-### Adaptive molecular dynamics and policy selection
-MSc thesis, [CMB@CU](https://cmbcu.github.io/), with Dr. Sira Sriswasdi. Can a molecular system's characteristics and sampling history tell us which adaptive-sampling policy to use? I compare policies under matched compute budgets on conformational coverage, ranking performance and cost, currently focusing on cold-start policy selection.
-
-### AlphaFold2 ensembles vs molecular dynamics in GPCRs
-A collaboration that began at [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/), with Benjamin R. Cummins and George Glidden-Handgis. We compare AlphaFold2 ensembles across eight MSA depths with molecular-dynamics trajectories for five human GPCRs, and find that MSA subsampling recovers selected motion features but not the full conformational distributions.
-[`preprint`](#) [`code`](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [`data`](https://doi.org/10.5281/zenodo.24592084)
-
-### Elastic network dynamics of AI co-folded GPCR structures
-With Benjamin R. Cummins and Christina G. Fragel. How precise do AI co-folded GPCR structures need to be to capture ligand-specific elastic network dynamics?
-[`paper`](https://doi.org/10.3390/receptors5040032)
-
-### Kidney CT image analysis
-Undergraduate research at IUB with Dr. Saadia Binte Alam and Dr. Md. Rashedur Rahman: segmentation-guided detection and classification of kidney abnormalities in CT scans.
-[`paper`](https://doi.org/10.1109/ICMLC63072.2024.10935113)
 
 ## Publications
 
@@ -90,14 +70,14 @@ Undergraduate research at IUB with Dr. Saadia Binte Alam and Dr. Md. Rashedur Ra
 ## Experience
 
 - **Jan 2026 – now** · MSc, [Bioinformatics & Computational Biology](https://www.bioinfo.cuii.chula.ac.th/en/people/), Chulalongkorn University (target completion Aug 2027)
-- **Dec 2026 – Aug 2027** · Graduate exchange student, Graduate School of Engineering, The University of Osaka. [OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program) in Advanced Industrial Biotechnology, supervised by Prof. Masahiro Kino-oka
+- **2026 – 2027** · Exchange student, The University of Osaka: [OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program) in Advanced Industrial Biotechnology, in Osaka for summer 2027, supervised by Prof. Masahiro Kino-oka
 - **Jun – Dec 2025** · Data Scientist, Research & Development, [SimpliSolve](https://simplisolve.us/) (remote; promoted from Junior Data Scientist)
 - **Feb – Jun 2025** · Genomics Intern, Genereveal (remote)
 - **2019 – 2024** · BSc, Computer Science (minor in Media and Communication), [Independent University, Bangladesh](https://iub.ac.bd/) ([graduate list, p. 115](https://iub.ac.bd/document/26th-convocation_graduate-list-compressed-68c546c1-ca7d-4d2b-be9f-6797902e5487.pdf#page=115))
 
 ## Honors
 
-- **2027** · UOsaka ASEAN Campus Scholarship, The University of Osaka (final candidate, summer study abroad)
+- **2027** · UOsaka ASEAN Campus Scholarship, The University of Osaka (JPY 150,000)
 - **2026** · [Chula LINK Scholarship](https://www.chula.ac.th/en/news/298837/), Chulalongkorn University (full tuition and living stipend)
 - **2026** · [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/) Workshop Scholarship, National University of Singapore (registration waiver and travel grant)
 - **2024** · [First Place, Three-Minute Thesis](https://iub.ac.bd/news-and-events/news-archive/2024-March/65eff69acced99a73e7ae46a), CSE Annual Research Day, Independent University, Bangladesh
