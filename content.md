@@ -36,12 +36,12 @@ Two things can look unrelated until you find the subspace they share. I look for
 
 ## News
 
-> **Dec 2026** · I'm going to Osaka in summer 2027 for my exchange certificate program at Osaka University! UOsaka ASEAN Campus Scholarship: JPY 150,000.
-> [About OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)
-
 > **Nov 2026** · Preprint submitted to bioRxiv! AlphaFold2 recovers selected GPCR motion features but misses the conformational distributions that molecular dynamics samples.
 > Want to take a look?
 > [Preprint](#) [Code](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [Data](https://doi.org/10.5281/zenodo.24592084)
+
+> **Dec 2026** · I'm going to Osaka in summer 2027 for my exchange certificate program at Osaka University! UOsaka ASEAN Campus Scholarship: JPY 150,000.
+> [About OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)
 
 > **Oct 2026** · New paper in Receptors!
 > It asks how structurally precise AI co-folded GPCR models need to be to reproduce ligand-specific elastic network dynamics.
@@ -63,9 +63,9 @@ Two things can look unrelated until you find the subspace they share. I look for
 
 ## Publications
 
-1. **Faruk J.**, Cummins B. R., Glidden-Handgis G. *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs.* bioRxiv, 2026. [`preprint`](#) [`code`](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [`data`](https://doi.org/10.5281/zenodo.24592084)
-2. Cummins B. R., Fragel C. G., **Faruk J.** *On the Structural Precision Required for Ligand-Specific Elastic Network Dynamics of AI Co-Folded GPCR Structures.* Receptors 5(4), 32, 2026. [`paper`](https://doi.org/10.3390/receptors5040032)
-3. **Faruk J.**, Alam S. B., Elma S. S. T., Wasi S., Rahman R., Kobashi S. *Kidney Abnormality Detection Using Segmentation-Guided Classification on Computed Tomography Images.* Proc. ICMLC, pp. 414–419, 2024. [`paper`](https://doi.org/10.1109/ICMLC63072.2024.10935113)
+1. **Joyita F.**, Benjamin R. Cummins, George Glidden-Handgis *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs.* bioRxiv, 2026. [`preprint`](#) [`code`](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [`data`](https://doi.org/10.5281/zenodo.24592084)
+2. Benjamin R. Cummins, Christina G. Fragel, **Joyita F.** *On the Structural Precision Required for Ligand-Specific Elastic Network Dynamics of AI Co-Folded GPCR Structures.* Receptors 5(4), 32, 2026. [`paper`](https://doi.org/10.3390/receptors5040032)
+3. **Joyita F.**, Saadia Binte Alam, Sk Sadia Tasnim Elma, Sefatul Wasi, Rashedur Rahman, Syoji Kobashi *Kidney Abnormality Detection Using Segmentation-Guided Classification on Computed Tomography Images.* Proc. ICMLC, pp. 414–419, 2024. [`paper`](https://doi.org/10.1109/ICMLC63072.2024.10935113)
 
 ## Experience
 
