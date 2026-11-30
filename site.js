@@ -145,11 +145,12 @@
     });
     if (!items.length) return blocks(body);
     var rows = items.map(function (t, i) {
-      var tags = '', doi = '', type = pubType(t);
+      var tags = '', doi = '', type;
       t = t.replace(/\[`([^`\]]+)`\]\(([^)\s]+)\)/g, function (_, l, u) {
         var d = u.match(/10\.\d{4,9}\/[^\s?#]+/); if (d && !doi && !/^(data|code|slides|poster)$/i.test(l)) doi = d[0];
         tags += '<a class="tag out" href="' + esc(u) + '">' + esc(l) + '</a>'; return '';
       });
+      type = pubType(t);
       var bold = []; t = t.replace(/\*\*([^*]+)\*\*/g, function (_, x) { bold.push(x); return '\u0000' + (bold.length - 1) + '\u0000'; });
       var title = '', before = t, after = '';
       var tm = t.match(/\*([^*]+)\*/);

@@ -30,14 +30,13 @@ CMB@CU, Chulalongkorn University, Bangkok
 
 ## About
 
-I'm an MSc student in [Bioinformatics and Computational Biology](https://www.bioinfo.cuii.chula.ac.th/en/people/) at Chulalongkorn University, Bangkok, in the [Computational Molecular Biology Group (CMB@CU)](https://cmbcu.github.io/) with Dr. Sira Sriswasdi, supported by the [Chula LINK Scholarship](https://www.chula.ac.th/en/news/298837/). My thesis asks how the characteristics of a molecular system can help choose the best sampling policy in adaptive molecular dynamics. I also work on how well AlphaFold2 captures the conformational dynamics of GPCRs. From December 2026 I'm an exchange student at The University of Osaka through its [International Certificate Program (OUICP)](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program). Before this, I did a BSc in Computer Science at [Independent University, Bangladesh (IUB)](https://iub.ac.bd/), and worked as a data scientist at [SimpliSolve](https://simplisolve.us/) and a genomics intern.
+Two things can look unrelated until you find the subspace they share. I look for that in protein motion, and everywhere else. Right now that means helping adaptive molecular dynamics choose the right sampling strategy (MSc, [CMB@CU](https://cmbcu.github.io/), Chulalongkorn) and checking how much of GPCR motion AlphaFold2 really captures.
 
 **Interests:** machine learning for molecular systems · molecular-dynamics sampling and evaluation · protein conformational dynamics · computational structural biology
 
 ## News
 
 > **Nov 2026** · Big news! My preprint is submitted to bioRxiv!
-> It finds that AlphaFold2 recovers selected motion features in five GPCRs but misses the conformational distributions that molecular dynamics samples.
 > Want to take a look at the code and data?
 > [Preprint](#) [Code](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [Data](https://doi.org/10.5281/zenodo.24592084)
 
@@ -84,10 +83,9 @@ Undergraduate research at IUB with Dr. Saadia Binte Alam and Dr. Md. Rashedur Ra
 
 ## Publications
 
-1. **Faruk J.**, Cummins B. R., Glidden-Handgis G. *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs.* bioRxiv, 2026. [`preprint`](#) [`code`](https://github.com/JoyitaF/gpcr-af2-md-ensembles)
-2. **Faruk J.** *AlphaFold2 Structural Ensembles and Multiple Sequence Alignments of Human GPCRs across Eight MSA Depths* (dataset). Zenodo, 2026. [`doi`](https://doi.org/10.5281/zenodo.24592084)
-3. Cummins B. R., Fragel C. G., **Faruk J.** *On the Structural Precision Required for Ligand-Specific Elastic Network Dynamics of AI Co-Folded GPCR Structures.* Receptors 5(4), 32, 2026. [`paper`](https://doi.org/10.3390/receptors5040032)
-4. **Faruk J.**, Alam S. B., Elma S. S. T., Wasi S., Rahman R., Kobashi S. *Kidney Abnormality Detection Using Segmentation-Guided Classification on Computed Tomography Images.* Proc. ICMLC, pp. 414–419, 2024. [`paper`](https://doi.org/10.1109/ICMLC63072.2024.10935113)
+1. **Faruk J.**, Cummins B. R., Glidden-Handgis G. *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs.* bioRxiv, 2026. [`preprint`](#) [`code`](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [`data`](https://doi.org/10.5281/zenodo.24592084)
+2. Cummins B. R., Fragel C. G., **Faruk J.** *On the Structural Precision Required for Ligand-Specific Elastic Network Dynamics of AI Co-Folded GPCR Structures.* Receptors 5(4), 32, 2026. [`paper`](https://doi.org/10.3390/receptors5040032)
+3. **Faruk J.**, Alam S. B., Elma S. S. T., Wasi S., Rahman R., Kobashi S. *Kidney Abnormality Detection Using Segmentation-Guided Classification on Computed Tomography Images.* Proc. ICMLC, pp. 414–419, 2024. [`paper`](https://doi.org/10.1109/ICMLC63072.2024.10935113)
 
 ## Experience
 
