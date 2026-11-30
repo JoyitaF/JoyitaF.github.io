@@ -96,7 +96,7 @@
       else subs.push(inline(line));
     });
     return (photo ? '<canvas id="photo" role="img" aria-label="Photo of ' + esc(NAME) + '" data-src="' + esc(photo) + '"></canvas>' : '') +
-      '<div><h1>' + esc(NAME) + '<span class="cur" aria-hidden="true"></span></h1>' +
+      '<div><h1>' + esc(NAME) + '<svg class="cur" aria-hidden="true" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h1v2H4zM4 7h1v2H4zM0 4h2v1H0zM7 4h2v1H7zM3 2h3v1H3zM2 3h5v3H2zM3 6h3v1H3z"/></svg></h1>' +
       (subs.length ? '<p class="sub">' + subs.join('<br>') + '</p>' : '') +
       '<div class="btns">' + btns + '</div></div>';
   }
@@ -114,6 +114,10 @@
         hl.forEach(function (d, k) { html += '<div class="dlg-slot" data-k="' + k + '"></div>'; });
         if (items.length) html += '<p><a class="pxbtn" href="archive.html">▸ NEWS ARCHIVE (' + items.length + ')</a></p>';
         window.__hl = hl;
+      } else if (s.id === 'experience') {
+        html += '<h2 id="' + s.id + '">' + inline(s.title) + '</h2>' + questLog(s.body);
+      } else if (s.id === 'honors') {
+        html += '<h2 id="' + s.id + '">' + inline(s.title) + '</h2>' + achievements(s.body);
       } else if (s.id === 'publications') {
         html += '<h2 id="' + s.id + '">' + inline(s.title) + '</h2>' + scoreboard(s.body);
       } else {
@@ -183,6 +187,73 @@
   }
 
 
+  /* ---------- Experience: quest log with XP bars ---------- */
+  var MONTHS = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+  function listItems(body) {
+    var out = [];
+    body.split('\n').forEach(function (line) {
+      var m = line.match(/^\s*[-*]\s+(.*)$/);
+      if (m) out.push(m[1]); else if (out.length && /^\s{2,}\S/.test(line)) out[out.length - 1] += ' ' + line.trim();
+    });
+    return out;
+  }
+  function splitEntry(t) {
+    var m = t.match(/^\*\*([^*]+)\*\*\s*[·\-–:]?\s*(.*)$/), date = m ? m[1].trim() : '', rest = m ? m[2] : t;
+    var chip = ''; rest = rest.replace(/\{([^}]+)\}/, function (_, c) { chip = c.trim(); return ''; }).trim();
+    var bar = rest.indexOf(' | '), main = bar < 0 ? rest : rest.slice(0, bar), sub = bar < 0 ? '' : rest.slice(bar + 3);
+    return { date: date, main: main.trim(), sub: sub.trim(), chip: chip, raw: t };
+  }
+  function parseDates(d) {
+    var parts = d.split(/\s*[–-]\s*/), yrs = d.match(/(19|20)\d{2}/g) || [];
+    function pt(s, isEnd, fallbackYear) {
+      if (!s) return null;
+      if (/now|present/i.test(s)) return 'now';
+      var mm = s.match(/[A-Za-z]{3}/), y = (s.match(/(19|20)\d{2}/) || [])[0] || fallbackYear;
+      if (!y) return null;
+      var mo = mm && MONTHS[mm[0].toLowerCase()] !== undefined ? MONTHS[mm[0].toLowerCase()] : (isEnd ? 11 : 0);
+      return new Date(+y, mo + (isEnd ? 1 : 0), 1);
+    }
+    var endY = yrs[yrs.length - 1];
+    return { start: pt(parts[0], false, endY), end: parts.length > 1 ? pt(parts[1], true, endY) : pt(parts[0], true, endY) };
+  }
+  function questLog(body) {
+    var items = listItems(body); if (!items.length) return blocks(body);
+    var now = new Date();
+    return '<div class="quests">' + items.map(function (t) {
+      var e = splitEntry(t), dt = parseDates(e.date), chips = '', xp = '';
+      if (e.chip) chips += '<span class="chip soon">' + esc(e.chip.toUpperCase()) + '</span>';
+      else if (dt.end === 'now' || (dt.start && dt.end && dt.start <= now && dt.end > now)) {
+        chips += '<span class="chip act">ACTIVE</span>';
+        if (dt.end !== 'now') {
+          var pct = Math.max(0, Math.min(1, (now - dt.start) / (dt.end - dt.start))), cells = '';
+          for (var k = 0; k < 12; k++) cells += '<i' + (k < Math.round(pct * 12) ? ' class="f"' : '') + '></i>';
+          xp = '<div class="xp"><div class="xpbar" role="img" aria-label="' + Math.round(pct * 100) + '% complete">' + cells + '</div><span class="xpl">XP ' + Math.round(pct * 100) + '%</span></div>';
+        }
+      } else if (dt.start && dt.start > now) chips += '<span class="chip soon">UPCOMING</span>';
+      else chips += '<span class="chip done">COMPLETE</span>';
+      if (/promoted/i.test(e.raw)) chips += ' <span class="chip lv">LEVEL UP</span>';
+      return '<div class="quest"><div class="qtop"><span class="chips">' + chips + '</span><span class="qdate">' + esc(e.date) + '</span></div>' +
+        '<div class="qrole">' + inline(e.main) + '</div>' + (e.sub ? '<div class="qorg">' + inline(e.sub) + '</div>' : '') + xp + '</div>';
+    }).join('') + '</div>';
+  }
+
+  /* ---------- Honors: achievements with pixel icons ---------- */
+  var ICONS = {
+    trophy: '<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--cherry)" d="M1 1h7v1H1zM0 1h1v3H0zM8 1h1v3H8zM1 4h1v1H1zM7 4h1v1H7zM2 1h5v4H2zM3 5h3v1H3zM4 6h1v1H4zM2 7h5v1H2z"/></svg>',
+    medal: '<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--deep)" d="M2 0h2v3H2zM5 0h2v3H5z"/><path fill="var(--cherry)" d="M3 3h3v1H3zM2 4h5v3H2zM3 7h3v1H3z"/></svg>',
+    star: '<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--deep)" d="M4 0h1v2H4zM4 7h1v2H4zM0 4h2v1H0zM7 4h2v1H7zM3 2h3v1H3zM2 3h5v3H2zM3 6h3v1H3z"/></svg>'
+  };
+  function achievements(body) {
+    var items = listItems(body); if (!items.length) return blocks(body);
+    return '<div class="achs">' + items.map(function (t) {
+      var e = splitEntry(t), txt = plain(e.main);
+      var kind = /first place|winner|won|champion/i.test(txt) ? 'trophy' : /list|workshop/i.test(txt) ? 'star' : /scholarship|fellowship|grant|award/i.test(txt) ? 'medal' : 'star';
+      var details = [e.sub ? inline(e.sub) : '', esc(e.date)].filter(Boolean).join(' · ');
+      return '<div class="ach"><span class="ico">' + ICONS[kind] + '</span><div><div class="atitle">' + inline(e.main) + '</div>' +
+        (details ? '<div class="adet">' + details + '</div>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+
   /* ---------- ARCHIVE ---------- */
   var MON = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
   function renderArchive(doc) {
@@ -241,7 +312,7 @@
       }
       function schedule() {
         clearTimeout(hold);
-        if (paused || !visible || n < 2) return;
+        if (paused || !visible || n < 2 || i === n - 1) return;
         var wait = (i === n - 1 && d.links.length) ? 6000 : 2800;
         hold = setTimeout(function () { go((i + 1) % n); }, wait);
       }
@@ -263,9 +334,9 @@
       box.addEventListener('mouseleave', function () { paused = false; schedule(); });
       if (!many) return;
       if (n === 1) {
-        var on = false;
-        (function cycle() { if (visible && !paused) { on ? closeMenu() : menu(); on = !on; } setTimeout(cycle, on ? 6000 : 2800); })();
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.6 }).observe(wrap); else visible = true;
+        var shown = false;
+        function once() { if (!shown) { shown = true; setTimeout(menu, 2200); } }
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) once(); }, { threshold: 0.6 }).observe(wrap); else once();
         return;
       }
       var started = false;

@@ -15,6 +15,10 @@
     The archive (archive.html) builds itself from ALL news, highlighted ones included, grouped by year.
     When a highlight gets old, turn it into a regular "- " line and it leaves the home page.
   - Small grey buttons: write a link with backticks, like  [`code`](https://...)
+  - Experience: "- **Start – End** · Role | Organisation". The chip is automatic: ACTIVE (ongoing, with an XP bar
+    that fills with time), COMPLETE (finished), LEVEL UP (if the line says "promoted"). Force a chip with {LIKE THIS}.
+  - Honors: "- **Year** · Title | Details". Icon is automatic: trophy (first place / winner), star (list / workshop),
+    medal (scholarship).
   - Text between these arrows is hidden from the page.
   - To bring the music section back, paste this at the bottom:
       ## Music
@@ -69,16 +73,16 @@ Two things can look unrelated until you find the subspace they share. I look for
 
 ## Experience
 
-- **Jan 2026 – now** · MSc, [Bioinformatics & Computational Biology](https://www.bioinfo.cuii.chula.ac.th/en/people/), Chulalongkorn University (target completion Aug 2027)
-- **2026 – 2027** · Exchange student, The University of Osaka: [OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program) in Advanced Industrial Biotechnology, in Osaka for summer 2027, supervised by Prof. Masahiro Kino-oka
-- **Jun – Dec 2025** · Data Scientist, Research & Development, [SimpliSolve](https://simplisolve.us/) (remote; promoted from Junior Data Scientist)
-- **Feb – Jun 2025** · Genomics Intern, Genereveal (remote)
-- **2019 – 2024** · BSc, Computer Science (minor in Media and Communication), [Independent University, Bangladesh](https://iub.ac.bd/) ([graduate list, p. 115](https://iub.ac.bd/document/26th-convocation_graduate-list-compressed-68c546c1-ca7d-4d2b-be9f-6797902e5487.pdf#page=115))
+- **Jan 2026 – Aug 2027** · MSc, [Bioinformatics & Computational Biology](https://www.bioinfo.cuii.chula.ac.th/en/people/) | Chulalongkorn University
+- **2026 – 2027** · Exchange certificate ([OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)) in Advanced Industrial Biotechnology | The University of Osaka · in Osaka summer 2027 · supervised by Prof. Masahiro Kino-oka {UNLOCKS 2027}
+- **Jun – Dec 2025** · Data Scientist, Research & Development | [SimpliSolve](https://simplisolve.us/) (remote) · promoted from Junior Data Scientist
+- **Feb – Jun 2025** · Genomics Intern | Genereveal (remote)
+- **2019 – 2024** · BSc, Computer Science (minor in Media and Communication) | [Independent University, Bangladesh](https://iub.ac.bd/) ([graduate list, p. 115](https://iub.ac.bd/document/26th-convocation_graduate-list-compressed-68c546c1-ca7d-4d2b-be9f-6797902e5487.pdf#page=115))
 
 ## Honors
 
-- **2027** · UOsaka ASEAN Campus Scholarship, The University of Osaka (JPY 150,000)
-- **2026** · [Chula LINK Scholarship](https://www.chula.ac.th/en/news/298837/), Chulalongkorn University (full tuition and living stipend)
-- **2026** · [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/) Workshop Scholarship, National University of Singapore (registration waiver and travel grant)
-- **2024** · [First Place, Three-Minute Thesis](https://iub.ac.bd/news-and-events/news-archive/2024-March/65eff69acced99a73e7ae46a), CSE Annual Research Day, Independent University, Bangladesh
-- **2019 – 2024** · Vice Chancellor's List (2024), Dean's Merit List (2022, 2024) and Undergraduate Merit Scholarship (2019–2022), Independent University, Bangladesh
+- **2027** · UOsaka ASEAN Campus Scholarship | The University of Osaka · JPY 150,000
+- **2026** · [Chula LINK Scholarship](https://www.chula.ac.th/en/news/298837/) | Chulalongkorn University · full tuition and living stipend
+- **2026** · [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/) Workshop Scholarship | National University of Singapore · registration waiver and travel grant
+- **2024** · [First Place, Three-Minute Thesis](https://iub.ac.bd/news-and-events/news-archive/2024-March/65eff69acced99a73e7ae46a) | CSE Annual Research Day, Independent University, Bangladesh
+- **2019 – 2024** · Vice Chancellor's List (2024), Dean's Merit List (2022, 2024) and Undergraduate Merit Scholarship (2019–2022) | Independent University, Bangladesh
