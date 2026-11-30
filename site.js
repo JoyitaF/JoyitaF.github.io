@@ -1,0 +1,368 @@
+/* Renders content.md into the page. You never need to edit this file. */
+(function () {
+  var PAGE = document.body.dataset.page || 'home';
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- tiny Markdown reader ---------- */
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img alt="$1" src="$2">');
+    s = s.replace(/\[`([^`\]]+)`\]\(([^)\s]+)\)/g, '<a class="tag out" href="$2">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return s;
+  }
+  function plain(s) { return s.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/[*`]/g, ''); }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  var LINKS_ONLY = /^(\[[^\]]+\]\([^)\s]+\)\s*)+$/;
+
+  /* Split content.md into: header block, and sections [{title, id, body}] */
+  function parse(md) {
+    md = md.replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '');
+    var parts = md.split(/^##\s+/m), head = parts.shift();
+    return { head: head, sections: parts.map(function (p) {
+      var nl = p.indexOf('\n'), title = (nl < 0 ? p : p.slice(0, nl)).trim();
+      return { title: title, id: slug(title), body: nl < 0 ? '' : p.slice(nl + 1) };
+    }) };
+  }
+
+  /* News section -> list of items (highlighted dialogues + plain lines) */
+  function newsItems(body) {
+    var items = [], quote = null;
+    function endQuote() {
+      if (!quote) return;
+      var d = { hl: true, date: '', pages: [], links: [] };
+      quote.forEach(function (l) {
+        if (LINKS_ONLY.test(l)) { l.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, u) { d.links.push([t, u]); }); return; }
+        var m = l.match(/^\*\*([^*]+)\*\*\s*[·\-–:]?\s*(.*)$/);
+        if (!d.pages.length && m) { d.date = m[1].trim(); l = m[2]; }
+        if (l) d.pages.push(plain(l));
+      });
+      if (d.pages.length) items.push(d);
+      quote = null;
+    }
+    body.split('\n').forEach(function (line) {
+      var m;
+      if ((m = line.match(/^>\s?(.*)$/))) { if (!quote) quote = []; if (m[1].trim()) quote.push(m[1].trim()); return; }
+      endQuote();
+      if ((m = line.match(/^\s*[-*]\s+(.*)$/))) {
+        var t = m[1], dm = t.match(/^\*\*([^*]+)\*\*\s*[·\-–:]?\s*(.*)$/);
+        items.push({ hl: false, date: dm ? dm[1].trim() : '', html: inline(dm ? dm[2] : t) });
+      } else if (/^\s{2,}\S/.test(line) && items.length && !items[items.length - 1].hl) {
+        items[items.length - 1].html += ' ' + inline(line.trim());
+      }
+    });
+    endQuote();
+    return items;
+  }
+
+  /* Generic blocks for every other section */
+  function blocks(md) {
+    var out = [], para = [], list = null;
+    function flush() {
+      if (para.length) { out.push('<p>' + para.map(inline).join('\n') + '</p>'); para = []; }
+      if (list) { out.push('<' + list.t + '>' + list.items.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</' + list.t + '>'); list = null; }
+    }
+    md.split('\n').forEach(function (line) {
+      var m;
+      if (!line.trim()) return flush();
+      if ((m = line.match(/^(#{3})\s+(.*)$/))) { flush(); out.push('<h3>' + inline(m[2].trim()) + '</h3>'); }
+      else if ((m = line.match(/^\s*([-*]|\d+\.)\s+(.*)$/))) {
+        var type = /\d/.test(m[1]) ? 'ol' : 'ul';
+        if (para.length || (list && list.t !== type)) flush();
+        if (!list) list = { t: type, items: [] };
+        list.items.push(m[2]);
+      } else if (list && /^\s{2,}\S/.test(line)) { list.items[list.items.length - 1] += ' ' + line.trim(); }
+      else { if (list) flush(); para.push(line.trim()); }
+    });
+    flush();
+    return out.join('\n');
+  }
+
+  var NAME = '';
+  function header(md) {
+    var subs = [], btns = '', photo = '';
+    md.split('\n').forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      var m;
+      if ((m = line.match(/^#\s+(.*)$/))) NAME = m[1];
+      else if ((m = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) photo = m[2];
+      else if (LINKS_ONLY.test(line))
+        btns += line.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, t, u) { if (/scholar/i.test(t) && !/XXXX/.test(u)) SCHOLAR = u; return '<a class="btn out" href="' + esc(u) + '">' + esc(t) + '</a>'; });
+      else subs.push(inline(line));
+    });
+    return (photo ? '<canvas id="photo" role="img" aria-label="Photo of ' + esc(NAME) + '" data-src="' + esc(photo) + '"></canvas>' : '') +
+      '<div><h1>' + esc(NAME) + '<span class="cur" aria-hidden="true"></span></h1>' +
+      (subs.length ? '<p class="sub">' + subs.join('<br>') + '</p>' : '') +
+      '<div class="btns">' + btns + '</div></div>';
+  }
+
+  /* ---------- HOME ---------- */
+  function renderHome(doc) {
+    $('head').innerHTML = header(doc.head);
+    if (NAME) document.title = NAME;
+    var html = '', tabs = '';
+    doc.sections.forEach(function (s) {
+      tabs += '<a class="tab" href="#' + s.id + '" data-id="' + s.id + '">' + esc(s.title) + '</a>';
+      if (s.id === 'news') {
+        var items = newsItems(s.body), hl = items.filter(function (i) { return i.hl; });
+        html += '<h2 id="news">' + esc(s.title) + '</h2>';
+        hl.forEach(function (d, k) { html += '<div class="dlg-slot" data-k="' + k + '"></div>'; });
+        if (items.length) html += '<p><a class="pxbtn" href="archive.html">▸ NEWS ARCHIVE (' + items.length + ')</a></p>';
+        window.__hl = hl;
+      } else if (s.id === 'publications') {
+        html += '<h2 id="' + s.id + '">' + inline(s.title) + '</h2>' + scoreboard(s.body);
+      } else {
+        html += '<h2 id="' + s.id + '">' + inline(s.title) + '</h2>' + blocks(s.body);
+      }
+    });
+    $('tabs').innerHTML = tabs;
+    $('content').innerHTML = html;
+    stars(); dialogues(window.__hl || []); spy(); armBoard(); dither();
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  }
+
+  /* ---------- publications: arcade board + item frames + live citations ---------- */
+  var SCHOLAR = '';
+  function pubType(t) {
+    if (/\(dataset\)|zenodo|figshare|dryad/i.test(t)) return 'DATASET';
+    if (/biorxiv|arxiv|medrxiv|chemrxiv|preprint/i.test(t)) return 'PREPRINT';
+    if (/proc\.|proceedings|conference|workshop|symposium|icml|neurips|iclr/i.test(t)) return 'CONFERENCE';
+    if (/thesis/i.test(t)) return 'THESIS';
+    return 'JOURNAL';
+  }
+  function scoreboard(body) {
+    var items = [], extra = [];
+    body.split('\n').forEach(function (line) {
+      var m = line.match(/^\s*\d+\.\s+(.*)$/);
+      if (m) items.push(m[1]);
+      else if (items.length && /^\s{2,}\S/.test(line)) items[items.length - 1] += ' ' + line.trim();
+      else if (line.trim()) extra.push(line);
+    });
+    if (!items.length) return blocks(body);
+    var rows = items.map(function (t, i) {
+      var tags = '', doi = '', type = pubType(t);
+      t = t.replace(/\[`([^`\]]+)`\]\(([^)\s]+)\)/g, function (_, l, u) {
+        var d = u.match(/10\.\d{4,9}\/[^\s?#]+/); if (d && !doi && !/^(data|code|slides|poster)$/i.test(l)) doi = d[0];
+        tags += '<a class="tag out" href="' + esc(u) + '">' + esc(l) + '</a>'; return '';
+      });
+      var bold = []; t = t.replace(/\*\*([^*]+)\*\*/g, function (_, x) { bold.push(x); return '\u0000' + (bold.length - 1) + '\u0000'; });
+      var title = '', before = t, after = '';
+      var tm = t.match(/\*([^*]+)\*/);
+      if (tm) { title = tm[1]; before = t.slice(0, tm.index); after = t.slice(tm.index + tm[0].length); }
+      var yr = (t.match(/\b(19|20)\d{2}\b(?!.*\b(19|20)\d{2}\b)/) || [''])[0];
+      function back(x) { return inline(x.replace(/\u0000(\d+)\u0000/g, function (_, k) { return '**' + bold[+k] + '**'; })); }
+      after = after.replace(/\(dataset\)\.?/i, '').replace(new RegExp(',?\\s*' + yr + '\\.?\\s*$'), '');
+      var meta = [back(before).trim().replace(/[,;]\s*$/, ''), back(after).trim().replace(/^[.,;]\s*/, '').replace(/[.,;]\s*$/, '')].filter(Boolean).join(' · ');
+      return '<div class="item' + (i ? '' : ' newest') + '"><div class="ib">' +
+        '<div class="lab">' + type + (yr ? ' · ' + yr : '') + '</div>' +
+        '<div class="ctr" aria-label="Citations"><b class="cites" data-doi="' + esc(doi) + '">' + (doi ? '····' : '----') + '</b><small>CITES</small></div>' +
+        '<div class="body">' + (title ? '<div class="ti">' + esc(title.replace(/\.$/, '')) + '</div>' : '') +
+        '<div class="meta">' + meta + '</div>' + (tags ? '<div class="tags">' + tags + '</div>' : '') + '</div>' +
+        '</div></div>';
+    }).join('');
+    return '<div class="board" id="board">' +
+      '<div class="bar"><span><i>ENTRIES</i> <b>' + String(items.length).padStart(2, '0') + '</b></span>' +
+      '<span><i>TOTAL</i> <b id="tot">----</b></span><span class="hs"><i>HI-SCORE</i> <b id="hi">----</b></span></div>' +
+      rows + '<a class="cont" id="cont" href="#" hidden><span>CONTINUE?</span> <b>▸ FULL LIST ON SCHOLAR</b></a></div>' +
+      blocks(extra.join('\n'));
+  }
+  function pad(n) { return String(Math.min(9999, Math.max(0, n | 0))).padStart(4, '0'); }
+  function countUp(el, v) {
+    if (still) { el.textContent = pad(v); return; }
+    var k = 0; clearInterval(el._t);
+    el._t = setInterval(function () { k++; el.textContent = pad(Math.round(v * k / 18)); if (k >= 18) clearInterval(el._t); }, 50);
+  }
+  function getCites(doi) {
+    var key = 'cites:' + doi, now = Date.now();
+    try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && now - c.t < 864e5) return Promise.resolve(c.n); } catch (e) {}
+    return fetch('https://api.openalex.org/works/https://doi.org/' + encodeURIComponent(doi))
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { var n = j.cited_by_count || 0; try { localStorage.setItem(key, JSON.stringify({ n: n, t: now })); } catch (e) {} return n; });
+  }
+  function armBoard() {
+    var board = $('board'); if (!board) return;
+    if (SCHOLAR) { var c = $('cont'); c.href = SCHOLAR; c.hidden = false; }
+    var els = [].slice.call(board.querySelectorAll('.cites'));
+    var jobs = els.map(function (el) {
+      var doi = el.dataset.doi; if (!doi) return Promise.resolve(null);
+      return getCites(doi).then(function (n) { el._n = n; return n; }, function () { el.textContent = '----'; return null; });
+    });
+    var started = false;
+    function start() {
+      if (started) return; started = true;
+      Promise.all(jobs).then(function (ns) {
+        var known = ns.filter(function (n) { return n !== null; });
+        els.forEach(function (el) { if (el._n !== undefined) countUp(el, el._n); });
+        if (known.length) {
+          countUp($('tot'), known.reduce(function (a, b) { return a + b; }, 0));
+          countUp($('hi'), Math.max.apply(null, known));
+        }
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { start(); io.disconnect(); } }, { threshold: 0.15 });
+      io.observe(board);
+    } else start();
+  }
+
+  /* ---------- ARCHIVE ---------- */
+  var MON = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
+  function renderArchive(doc) {
+    header(doc.head);
+    document.title = 'News archive · ' + (NAME || '');
+    var news = doc.sections.filter(function (s) { return s.id === 'news'; })[0];
+    var items = news ? newsItems(news.body) : [];
+    items.forEach(function (it, i) {
+      var y = (it.date.match(/(\d{4})(?!.*\d{4})/) || [])[1] || '';
+      var m = (it.date.match(/[A-Za-z]{3}/) || [''])[0].toLowerCase();
+      it.y = y; it.m = MON[m] || 0; it.i = i;
+      it.mon = MON[m] ? it.date.match(/[A-Za-z]{3}/)[0] : (it.date.replace(y, '').trim() || '');
+    });
+    items.sort(function (a, b) { return (b.y - a.y) || (b.m - a.m) || (a.i - b.i); });
+    var html = '<p><a class="back" href="./">◂ BACK TO HOME</a></p><h2 id="archive">News archive</h2>', cur = null;
+    items.forEach(function (it) {
+      if (it.y !== cur) { if (cur !== null) html += '</div>'; cur = it.y; html += '<div class="yr">' + esc(it.y || 'Earlier') + '</div><div class="tl">'; }
+      var body = it.hl
+        ? esc(it.pages.join(' ')) + (it.links.length ? ' ' + it.links.map(function (l) { return '<a class="tag out" href="' + esc(l[1]) + '">' + esc(l[0].toLowerCase()) + '</a>'; }).join(' ') : '')
+        : it.html;
+      html += '<div class="ev' + (it.hl ? ' hl' : '') + '">' + (it.mon ? '<span class="d">' + esc(it.mon.toUpperCase()) + '</span>' : '') + body + '</div>';
+    });
+    if (cur !== null) html += '</div>';
+    $('content').innerHTML = html;
+    $('tabs').innerHTML = '<a class="tab" href="./">◂ Home</a><a class="tab on" href="#archive" aria-current="page">News archive</a>';
+  }
+
+  /* ---------- RPG dialogue boxes ---------- */
+  function dialogues(list) {
+    var who = NAME.toUpperCase();
+    document.querySelectorAll('.dlg-slot').forEach(function (slot) {
+      var d = list[+slot.dataset.k], first = slot.dataset.k === '0', many = d.pages.length > 1 || d.links.length;
+      var wrap = document.createElement('div'); wrap.className = 'dlg-wrap';
+      wrap.innerHTML = '<span class="name" aria-hidden="true">' + esc(who) + '</span>' +
+        '<div class="dlg"' + (many ? ' tabindex="0" role="button" aria-label="' + esc((d.date ? d.date + ': ' : '') + d.pages.join(' ')) + '"' : '') + '>' +
+        '<div class="dlg-in"><span class="dd">' + esc(d.date.toUpperCase()) + (first ? '<span class="new">NEW</span>' : '') + '</span>' +
+        '<span class="tx"></span>' + (many ? '<span class="arr" aria-hidden="true">▼</span><span class="pg" aria-hidden="true"></span>' : '') + '</div></div>';
+      slot.replaceWith(wrap);
+      var box = wrap.querySelector('.dlg'), tx = wrap.querySelector('.tx'), arr = wrap.querySelector('.arr'), pg = wrap.querySelector('.pg');
+      var i = 0, timer = null, typing = false, n = d.pages.length;
+      tx.textContent = d.pages[0];
+      if (!many) return;
+      pg.textContent = '1/' + n;
+      function closeMenu() { var o = wrap.querySelector('.choice'); if (o) { o.remove(); return true; } return false; }
+      function menu() {
+        if (!d.links.length) return;
+        arr.style.visibility = 'hidden';
+        var m = document.createElement('div'); m.className = 'choice';
+        m.innerHTML = '<div class="ci">' + d.links.map(function (l) { return '<a href="' + esc(l[1]) + '">' + esc(l[0].toUpperCase()) + '</a>'; }).join('') + '</div>';
+        m.addEventListener('click', function (e) { e.stopPropagation(); });
+        m.addEventListener('keydown', function (e) { e.stopPropagation(); });
+        wrap.appendChild(m);
+      }
+      function done() { clearInterval(timer); typing = false; tx.textContent = d.pages[i]; arr.style.visibility = 'visible'; if (i === n - 1) menu(); }
+      function next() {
+        if (typing) return done();
+        if (n === 1) { if (!closeMenu()) menu(); else arr.style.visibility = 'visible'; return; }
+        closeMenu();
+        i = (i + 1) % n; pg.textContent = (i + 1) + '/' + n;
+        if (still) return done();
+        var s = d.pages[i], k = 0; tx.textContent = ''; arr.style.visibility = 'hidden'; typing = true;
+        timer = setInterval(function () { tx.textContent = s.slice(0, ++k); if (k >= s.length) done(); }, 28);
+      }
+      box.addEventListener('click', next);
+      box.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+    });
+  }
+
+  /* ---------- tabs follow scroll ---------- */
+  function spy() {
+    var tabs = [].slice.call(document.querySelectorAll('#tabs .tab')), heads = tabs.map(function (t) { return document.getElementById(t.dataset.id); });
+    var strip = $('tabs'), current = null;
+    function set(id) {
+      if (id === current) return; current = id;
+      tabs.forEach(function (t) {
+        var on = t.dataset.id === id; t.classList.toggle('on', on);
+        if (on) { t.setAttribute('aria-current', 'location');
+          var l = t.offsetLeft - strip.offsetLeft, r = l + t.offsetWidth;
+          if (l < strip.scrollLeft) strip.scrollLeft = l - 8; else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth + 8;
+        } else t.removeAttribute('aria-current');
+      });
+    }
+    var lockUntil = 0;
+    function check() {
+      if (Date.now() < lockUntil) return;
+      var id = tabs.length ? tabs[0].dataset.id : null, line = Math.max(90, innerHeight * 0.5);
+      heads.forEach(function (h) { if (h && h.getBoundingClientRect().top <= line) id = h.id; });
+      set(id);
+    }
+    var raf = 0; addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; check(); }); }, { passive: true });
+    tabs.forEach(function (t) { t.addEventListener('click', function () { lockUntil = Date.now() + 900; set(t.dataset.id); }); });
+    check();
+  }
+
+  /* ---------- pixel stars above News ---------- */
+  function stars() {
+    var h = $('news'); if (!h) return;
+    var sky = document.createElement('div'); sky.className = 'sky'; sky.setAttribute('aria-hidden', 'true');
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var html = '';
+    for (var k = 0; k < 16; k++) {
+      var cls = 'st' + (k % 3 === 0 ? ' big' : '') + (k === 6 ? ' big red' : '');
+      html += '<i class="' + cls + '" style="left:' + (4 + rnd() * 92).toFixed(1) + '%;top:' + Math.round(4 + rnd() * 18) +
+              'px;animation-delay:' + (rnd() * 1.6).toFixed(2) + 's,' + (-rnd() * 7).toFixed(2) + 's"></i>';
+    }
+    sky.innerHTML = html;
+    h.before(sky);
+  }
+
+  /* ---------- photo: 1-bit dither ---------- */
+  function dither() {
+    var pc = $('photo'); if (!pc) return;
+    var img = new Image();
+    img.onload = function () {
+      var w = 120, h = Math.round(img.height * w / img.width);
+      pc.width = w; pc.height = h;
+      var ctx = pc.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+      var d = ctx.getImageData(0, 0, w, h), px = d.data, g = new Float32Array(w * h), i;
+      for (i = 0; i < w * h; i++) g[i] = .299 * px[i*4] + .587 * px[i*4+1] + .114 * px[i*4+2];
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var k = y * w + x, o = g[k], n = o < 128 ? 0 : 255, e = o - n; g[k] = n;
+        if (x + 1 < w) g[k+1] += e * 7/16;
+        if (y + 1 < h) { if (x) g[k+w-1] += e * 3/16; g[k+w] += e * 5/16; if (x + 1 < w) g[k+w+1] += e / 16; }
+      }
+      for (i = 0; i < w * h; i++) { px[i*4] = px[i*4+1] = px[i*4+2] = g[i]; px[i*4+3] = 255; }
+      ctx.putImageData(d, 0, 0);
+    };
+    img.src = pc.dataset.src;
+  }
+
+  /* ---------- load ---------- */
+  fetch('content.md', { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw 0;
+    var lm = r.headers.get('last-modified');
+    if (lm) $('updated').textContent = 'Last updated ' + new Date(lm).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return r.text();
+  }).then(function (md) { var doc = parse(md); (PAGE === 'archive' ? renderArchive : renderHome)(doc); })
+    .catch(function (e) { $('content').innerHTML = '<p class="err">Couldn\'t load <a href="content.md">content.md</a>.</p>'; if (window.console) console.error(e); });
+
+  /* ---------- chrome ---------- */
+  var cv = $('canvas');
+  cv.addEventListener('mousemove', function (e) {
+    var r = cv.getBoundingClientRect();
+    $('xy').textContent = Math.round(e.clientX - r.left) + ', ' + Math.round(e.clientY - r.top) + 'px';
+  });
+  var dlg = $('dialog');
+  function egg() { dlg.classList.add('show'); dlg.querySelector('.body .btn').focus(); }
+  $('close').onclick = egg;
+  dlg.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { dlg.classList.remove('show'); }; });
+  var seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], pos = 0;
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') dlg.classList.remove('show');
+    pos = (e.key === seq[pos]) ? pos + 1 : (e.key === seq[0] ? 1 : 0);
+    if (pos === seq.length) { pos = 0; egg(); }
+  });
+})();
