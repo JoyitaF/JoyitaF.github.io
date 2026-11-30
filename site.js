@@ -144,6 +144,9 @@
       else if (line.trim()) extra.push(line);
     });
     if (!items.length) return blocks(body);
+    var firsts = items.filter(function (t) { return /^\s*\*\*/.test(t); }).length;
+    var years = items.map(function (t) { var m = t.match(/\b(19|20)\d{2}\b/g); return m ? +m[m.length - 1] : 9999; });
+    var since = Math.min.apply(null, years); if (since === 9999) since = '----';
     var rows = items.map(function (t, i) {
       var tags = '', doi = '', type;
       t = t.replace(/\[`([^`\]]+)`\]\(([^)\s]+)\)/g, function (_, l, u) {
@@ -162,55 +165,23 @@
       var meta = authors + (venue ? '<div class="venue">' + venue + '</div>' : '');
       return '<div class="item' + (i ? '' : ' newest') + '"><div class="ib">' +
         '<div class="lab">' + type + (yr ? ' · ' + yr : '') + '</div>' +
-        '<div class="ctr" aria-label="Citations"><b class="cites" data-doi="' + esc(doi) + '">' + (doi ? '····' : '----') + '</b><small>CITES</small></div>' +
         '<div class="body">' + (title ? '<div class="ti">' + esc(title.replace(/\.$/, '')) + '</div>' : '') +
         '<div class="meta">' + meta + '</div>' + (tags ? '<div class="tags">' + tags + '</div>' : '') + '</div>' +
         '</div></div>';
     }).join('');
     return '<div class="board" id="board">' +
-      '<div class="bar"><span><i>ENTRIES</i> <b>' + String(items.length).padStart(2, '0') + '</b></span>' +
-      '<span><i>TOTAL</i> <b id="tot">----</b></span><span class="hs"><i>HI-SCORE</i> <b id="hi">----</b></span></div>' +
+      '<div class="bar"><span><i>PAPERS</i> <b>' + String(items.length).padStart(2, '0') + '</b></span>' +
+      '<span><i>FIRST AUTHOR</i> <b>' + String(firsts).padStart(2, '0') + '</b></span><span class="hs"><i>SINCE</i> <b>' + since + '</b></span></div>' +
       rows + '<a class="cont" id="cont" href="#" hidden><span>CONTINUE?</span> <b>▸ FULL LIST ON SCHOLAR</b></a></div>' +
       blocks(extra.join('\n'));
   }
   function pad(n) { return String(Math.min(9999, Math.max(0, n | 0))).padStart(4, '0'); }
-  function countUp(el, v) {
-    if (still) { el.textContent = pad(v); return; }
-    var k = 0; clearInterval(el._t);
-    el._t = setInterval(function () { k++; el.textContent = pad(Math.round(v * k / 18)); if (k >= 18) clearInterval(el._t); }, 50);
-  }
-  function getCites(doi) {
-    var key = 'cites:' + doi, now = Date.now();
-    try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && now - c.t < 864e5) return Promise.resolve(c.n); } catch (e) {}
-    return fetch('https://api.openalex.org/works/https://doi.org/' + encodeURIComponent(doi))
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { var n = j.cited_by_count || 0; try { localStorage.setItem(key, JSON.stringify({ n: n, t: now })); } catch (e) {} return n; });
-  }
+
+
   function armBoard() {
-    var board = $('board'); if (!board) return;
-    if (SCHOLAR) { var c = $('cont'); c.href = SCHOLAR; c.hidden = false; }
-    var els = [].slice.call(board.querySelectorAll('.cites'));
-    var jobs = els.map(function (el) {
-      var doi = el.dataset.doi; if (!doi) return Promise.resolve(null);
-      return getCites(doi).then(function (n) { el._n = n; return n; }, function () { el.textContent = '----'; return null; });
-    });
-    var started = false;
-    function start() {
-      if (started) return; started = true;
-      Promise.all(jobs).then(function (ns) {
-        var known = ns.filter(function (n) { return n !== null; });
-        els.forEach(function (el) { if (el._n !== undefined) countUp(el, el._n); });
-        if (known.length) {
-          countUp($('tot'), known.reduce(function (a, b) { return a + b; }, 0));
-          countUp($('hi'), Math.max.apply(null, known));
-        }
-      });
-    }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { start(); io.disconnect(); } }, { threshold: 0.15 });
-      io.observe(board);
-    } else start();
+    if (SCHOLAR && $('cont')) { $('cont').href = SCHOLAR; $('cont').hidden = false; }
   }
+
 
   /* ---------- ARCHIVE ---------- */
   var MON = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
@@ -239,44 +210,68 @@
     $('tabs').innerHTML = '<a class="tab" href="./">◂ Home</a><a class="tab on" href="#archive" aria-current="page">News archive</a>';
   }
 
-  /* ---------- RPG dialogue boxes ---------- */
+  /* ---------- RPG dialogue boxes: play by themselves, tap to skip ---------- */
   function dialogues(list) {
     var who = NAME.toUpperCase();
     document.querySelectorAll('.dlg-slot').forEach(function (slot) {
-      var d = list[+slot.dataset.k], first = slot.dataset.k === '0', many = d.pages.length > 1 || d.links.length;
+      var d = list[+slot.dataset.k], first = slot.dataset.k === '0', n = d.pages.length, many = n > 1 || d.links.length;
       var wrap = document.createElement('div'); wrap.className = 'dlg-wrap';
       wrap.innerHTML = '<span class="name" aria-hidden="true">' + esc(who) + '</span>' +
         '<div class="dlg"' + (many ? ' tabindex="0" role="button" aria-label="' + esc((d.date ? d.date + ': ' : '') + d.pages.join(' ')) + '"' : '') + '>' +
         '<div class="dlg-in"><span class="dd">' + esc(d.date.toUpperCase()) + (first ? '<span class="new">NEW</span>' : '') + '</span>' +
-        '<span class="tx"></span>' + (many ? '<span class="arr" aria-hidden="true">MORE ▼</span><span class="pg" aria-hidden="true"></span>' : '') + '</div></div>';
+        '<span class="tx"></span>' + (many ? '<span class="arr" aria-hidden="true">MORE ▼</span>' : '') +
+        (n > 1 ? '<span class="dots" aria-hidden="true">' + d.pages.map(function () { return '<i></i>'; }).join('') + '</span>' : '') + '</div></div>';
       slot.replaceWith(wrap);
-      var box = wrap.querySelector('.dlg'), tx = wrap.querySelector('.tx'), arr = wrap.querySelector('.arr'), pg = wrap.querySelector('.pg');
-      var i = 0, timer = null, typing = false, n = d.pages.length;
-      tx.textContent = d.pages[0];
-      if (!many) return;
-      pg.textContent = n > 1 ? '1/' + n : '';
-      function closeMenu() { var o = wrap.querySelector('.choice'); if (o) { o.remove(); return true; } return false; }
+      var box = wrap.querySelector('.dlg'), tx = wrap.querySelector('.tx'), arr = wrap.querySelector('.arr');
+      var dots = [].slice.call(wrap.querySelectorAll('.dots i'));
+      if (still) { tx.textContent = d.pages.join(' '); if (d.links.length) menu(); if (arr) arr.style.display = 'none'; return; }
+      var i = 0, timer = null, hold = null, typing = false, paused = false, visible = false;
+      tx.textContent = d.pages[0]; mark();
+      function mark() { dots.forEach(function (el, k) { el.classList.toggle('on', k === i); }); }
+      function closeMenu() { var o = wrap.querySelector('.choice'); if (o) o.remove(); }
       function menu() {
-        if (!d.links.length) return;
-        arr.style.visibility = 'hidden';
+        if (!d.links.length || wrap.querySelector('.choice')) return;
         var m = document.createElement('div'); m.className = 'choice';
         m.innerHTML = '<div class="ci">' + d.links.map(function (l) { return '<a href="' + esc(l[1]) + '">' + esc(l[0].toUpperCase()) + '</a>'; }).join('') + '</div>';
         m.addEventListener('click', function (e) { e.stopPropagation(); });
-        m.addEventListener('keydown', function (e) { e.stopPropagation(); });
+        m.addEventListener('mouseenter', function () { paused = true; clearTimeout(hold); });
+        m.addEventListener('mouseleave', function () { paused = false; schedule(); });
+        m.addEventListener('focusin', function () { paused = true; clearTimeout(hold); });
         wrap.appendChild(m);
       }
-      function done() { clearInterval(timer); typing = false; tx.textContent = d.pages[i]; arr.style.visibility = 'visible'; if (i === n - 1) menu(); }
+      function schedule() {
+        clearTimeout(hold);
+        if (paused || !visible || n < 2) return;
+        var wait = (i === n - 1 && d.links.length) ? 6000 : 2800;
+        hold = setTimeout(function () { go((i + 1) % n); }, wait);
+      }
+      function done() { clearInterval(timer); typing = false; tx.textContent = d.pages[i]; if (i === n - 1) menu(); schedule(); }
+      function go(k) {
+        clearInterval(timer); clearTimeout(hold); closeMenu();
+        i = k; mark();
+        var s = d.pages[i], c = 0; tx.textContent = ''; typing = true;
+        timer = setInterval(function () { tx.textContent = s.slice(0, ++c); if (c >= s.length) done(); }, 26);
+      }
       function next() {
         if (typing) return done();
-        if (n === 1) { if (!closeMenu()) menu(); else arr.style.visibility = 'visible'; return; }
-        closeMenu();
-        i = (i + 1) % n; pg.textContent = (i + 1) + '/' + n;
-        if (still) return done();
-        var s = d.pages[i], k = 0; tx.textContent = ''; arr.style.visibility = 'hidden'; typing = true;
-        timer = setInterval(function () { tx.textContent = s.slice(0, ++k); if (k >= s.length) done(); }, 28);
+        if (n === 1) { if (wrap.querySelector('.choice')) closeMenu(); else menu(); return; }
+        go((i + 1) % n);
       }
       box.addEventListener('click', next);
       box.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+      box.addEventListener('mouseenter', function () { paused = true; clearTimeout(hold); });
+      box.addEventListener('mouseleave', function () { paused = false; schedule(); });
+      if (!many) return;
+      if (n === 1) {
+        var on = false;
+        (function cycle() { if (visible && !paused) { on ? closeMenu() : menu(); on = !on; } setTimeout(cycle, on ? 6000 : 2800); })();
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.6 }).observe(wrap); else visible = true;
+        return;
+      }
+      var started = false;
+      function onView(v) { visible = v; if (v && !started) { started = true; hold = setTimeout(function () { go(1); }, 2200); } else if (v) schedule(); else clearTimeout(hold); }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { onView(e[0].isIntersecting); }, { threshold: 0.6 }).observe(wrap);
+      else onView(true);
     });
   }
 
