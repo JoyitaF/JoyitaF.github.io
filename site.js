@@ -158,7 +158,8 @@
       var yr = (t.match(/\b(19|20)\d{2}\b(?!.*\b(19|20)\d{2}\b)/) || [''])[0];
       function back(x) { return inline(x.replace(/\u0000(\d+)\u0000/g, function (_, k) { return '**' + bold[+k] + '**'; })); }
       after = after.replace(/\(dataset\)\.?/i, '').replace(new RegExp(',?\\s*' + yr + '\\.?\\s*$'), '');
-      var meta = [back(before).trim().replace(/[,;]\s*$/, ''), back(after).trim().replace(/^[.,;]\s*/, '').replace(/[.,;]\s*$/, '')].filter(Boolean).join(' · ');
+      var authors = back(before).trim().replace(/[,;]\s*$/, ''), venue = back(after).trim().replace(/^[.,;]\s*/, '').replace(/[.,;]\s*$/, '');
+      var meta = authors + (venue ? '<div class="venue">' + venue + '</div>' : '');
       return '<div class="item' + (i ? '' : ' newest') + '"><div class="ib">' +
         '<div class="lab">' + type + (yr ? ' · ' + yr : '') + '</div>' +
         '<div class="ctr" aria-label="Citations"><b class="cites" data-doi="' + esc(doi) + '">' + (doi ? '····' : '----') + '</b><small>CITES</small></div>' +
@@ -247,13 +248,13 @@
       wrap.innerHTML = '<span class="name" aria-hidden="true">' + esc(who) + '</span>' +
         '<div class="dlg"' + (many ? ' tabindex="0" role="button" aria-label="' + esc((d.date ? d.date + ': ' : '') + d.pages.join(' ')) + '"' : '') + '>' +
         '<div class="dlg-in"><span class="dd">' + esc(d.date.toUpperCase()) + (first ? '<span class="new">NEW</span>' : '') + '</span>' +
-        '<span class="tx"></span>' + (many ? '<span class="arr" aria-hidden="true">▼</span><span class="pg" aria-hidden="true"></span>' : '') + '</div></div>';
+        '<span class="tx"></span>' + (many ? '<span class="arr" aria-hidden="true">MORE ▼</span><span class="pg" aria-hidden="true"></span>' : '') + '</div></div>';
       slot.replaceWith(wrap);
       var box = wrap.querySelector('.dlg'), tx = wrap.querySelector('.tx'), arr = wrap.querySelector('.arr'), pg = wrap.querySelector('.pg');
       var i = 0, timer = null, typing = false, n = d.pages.length;
       tx.textContent = d.pages[0];
       if (!many) return;
-      pg.textContent = '1/' + n;
+      pg.textContent = n > 1 ? '1/' + n : '';
       function closeMenu() { var o = wrap.querySelector('.choice'); if (o) { o.remove(); return true; } return false; }
       function menu() {
         if (!d.links.length) return;
@@ -349,6 +350,28 @@
     return r.text();
   }).then(function (md) { var doc = parse(md); (PAGE === 'archive' ? renderArchive : renderHome)(doc); })
     .catch(function (e) { $('content').innerHTML = '<p class="err">Couldn\'t load <a href="content.md">content.md</a>.</p>'; if (window.console) console.error(e); });
+
+
+  /* ---------- 8-bit light/dark switch ---------- */
+  (function () {
+    var b = $('theme'); if (!b) return;
+    var root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    var SUN = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#E0182D" d="M3 0h1v1H3zM3 6h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5zM2 2h3v3H2z"/></svg>';
+    var MOON = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6E92FF" d="M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h3v1H2zM3 5h3v1H3z"/></svg>';
+    b.querySelector('.sun').innerHTML = SUN; b.querySelector('.moon').innerHTML = MOON;
+    var knob = b.querySelector('.knob');
+    function current() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+    function paint() { var d = current() === 'dark'; knob.innerHTML = d ? MOON : SUN; b.setAttribute('aria-checked', d); b.title = d ? 'Switch to light' : 'Switch to dark'; }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (err) {}
+      paint();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', paint);
+    paint();
+  })();
 
   /* ---------- chrome ---------- */
   var cv = $('canvas');
