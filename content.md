@@ -82,7 +82,7 @@ Two things can look unrelated until you find the subspace they share. I look for
 ## Honors
 
 - **2027** · UOsaka ASEAN Campus Scholarship | The University of Osaka · JPY 150,000
-- **2026** · [Chula LINK Scholarship](https://www.inter.chula.ac.th/funding-opportunity/39448/) | Chulalongkorn University · full tuition and living stipend
+- **2026 - 2027** · [Chula LINK Scholarship](https://www.inter.chula.ac.th/funding-opportunity/39448/) | Chulalongkorn University · full tuition and living stipend
 - **2026** · [CompBio Asia 2026](https://compbioasia.net/compbio2026/) Workshop Scholarship | [National University of Singapore](https://medicine.nus.edu.sg/bch/biochem100-compbio-asia-2026/) · registration waiver and travel grant
 - **2024** · [First Place, Three-Minute Thesis](https://iub.ac.bd/news-and-events/news-archive/2024-March/65eff69acced99a73e7ae46a) | CSE Annual Research Day, Independent University, Bangladesh
 - **2019 – 2024** · Vice Chancellor's List (2024), Dean's Merit List (2022, 2024) and Undergraduate Merit Scholarship (2019–2022) | Independent University, Bangladesh
