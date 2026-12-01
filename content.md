@@ -40,9 +40,9 @@ Two things can look unrelated until you find the subspace they share. I look for
 
 ## News
 
-> **Nov 2026** · Preprint submitted to bioRxiv! AlphaFold2 recovers selected GPCR motion features but misses the conformational distributions that molecular dynamics samples.
+> **Nov 2026** · Preprint out on bioRxiv! AlphaFold2 recovers selected GPCR motion features but misses the conformational distributions that molecular dynamics samples.
 > Want to take a look?
-> [Preprint](#) [Code](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [Data](https://doi.org/10.5281/zenodo.24592084)
+> [Preprint](https://doi.org/10.64898/2026.11.27.769717) [Code](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [Data](https://doi.org/10.5281/zenodo.24592084)
 
 > **Dec 2026** · I'm going to Osaka in summer 2027 for my exchange certificate program at Osaka University! UOsaka ASEAN Campus Scholarship: JPY 150,000.
 > [About OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)
@@ -51,8 +51,8 @@ Two things can look unrelated until you find the subspace they share. I look for
 > It asks how structurally precise AI co-folded GPCR models need to be to reproduce ligand-specific elastic network dynamics.
 > [Paper](https://doi.org/10.3390/receptors5040032)
 
-- **Jul 2026** · Awarded the [Chula LINK Scholarship](https://www.chula.ac.th/en/news/298837/) (full tuition and living stipend).
-- **Jun 2026** · Attended [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/) in Singapore on a workshop scholarship, where our GPCR project started.
+- **Jul 2026** · Awarded the [Chula LINK Scholarship](https://www.inter.chula.ac.th/funding-opportunity/39448/) (full tuition and living stipend).
+- **Jun 2026** · Attended [CompBio Asia 2026](https://compbioasia.net/compbio2026/) in Singapore on a workshop scholarship, where our GPCR project started.
 - **Jan 2026** · Started my MSc at Chulalongkorn University.
 - **Sep 2025** · BSc in Computer Science conferred by Independent University, Bangladesh ([graduate list, p. 115](https://iub.ac.bd/document/26th-convocation_graduate-list-compressed-68c546c1-ca7d-4d2b-be9f-6797902e5487.pdf#page=115)).
 - **Dec 2025** · Organized the IUB–SimpliSolve AI Innovators Talent Hunt 2025, a recommendation challenge for ~100 students.
@@ -67,7 +67,7 @@ Two things can look unrelated until you find the subspace they share. I look for
 
 ## Publications
 
-1. **Joyita F.**, Benjamin R. Cummins, George Glidden-Handgis *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs.* bioRxiv, 2026. [`preprint`](#) [`code`](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [`data`](https://doi.org/10.5281/zenodo.24592084)
+1. **Joyita F.**, Benjamin R. Cummins, George Glidden-Handgis *AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs.* bioRxiv, 2026. [`preprint`](https://doi.org/10.64898/2026.11.27.769717) [`code`](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [`data`](https://doi.org/10.5281/zenodo.24592084)
 2. Benjamin R. Cummins, Christina G. Fragel, **Joyita F.** *On the Structural Precision Required for Ligand-Specific Elastic Network Dynamics of AI Co-Folded GPCR Structures.* Receptors 5(4), 32, 2026. [`paper`](https://doi.org/10.3390/receptors5040032)
 3. **Joyita F.**, Saadia Binte Alam, Sk Sadia Tasnim Elma, Sefatul Wasi, Rashedur Rahman, Syoji Kobashi *Kidney Abnormality Detection Using Segmentation-Guided Classification on Computed Tomography Images.* Proc. ICMLC, pp. 414–419, 2024. [`paper`](https://doi.org/10.1109/ICMLC63072.2024.10935113)
 
@@ -82,7 +82,7 @@ Two things can look unrelated until you find the subspace they share. I look for
 ## Honors
 
 - **2027** · UOsaka ASEAN Campus Scholarship | The University of Osaka · JPY 150,000
-- **2026** · [Chula LINK Scholarship](https://www.chula.ac.th/en/news/298837/) | Chulalongkorn University · full tuition and living stipend
-- **2026** · [CompBio Asia 2026](https://www.umt.edu/comp-bio-asia/) Workshop Scholarship | National University of Singapore · registration waiver and travel grant
+- **2026** · [Chula LINK Scholarship](https://www.inter.chula.ac.th/funding-opportunity/39448/) | Chulalongkorn University · full tuition and living stipend
+- **2026** · [CompBio Asia 2026](https://compbioasia.net/compbio2026/) Workshop Scholarship | [National University of Singapore](https://medicine.nus.edu.sg/bch/biochem100-compbio-asia-2026/) · registration waiver and travel grant
 - **2024** · [First Place, Three-Minute Thesis](https://iub.ac.bd/news-and-events/news-archive/2024-March/65eff69acced99a73e7ae46a) | CSE Annual Research Day, Independent University, Bangladesh
 - **2019 – 2024** · Vice Chancellor's List (2024), Dean's Merit List (2022, 2024) and Undergraduate Merit Scholarship (2019–2022) | Independent University, Bangladesh
