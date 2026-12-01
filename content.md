@@ -73,7 +73,7 @@ Two things can look unrelated until you find the subspace they share. I look for
 
 ## Experience
 
-- **Jan 2026 – Aug 2027** · MSc, [Bioinformatics & Computational Biology](https://www.bioinfo.cuii.chula.ac.th/en/people/) | Chulalongkorn University
+- **Jan 2026 – Aug 2027** · MSc, [Bioinformatics & Computational Biology](https://www.bioinfo.cuii.chula.ac.th/en/people/student/joyita-faruk/) | Chulalongkorn University
 - **2026 – 2027** · Exchange certificate ([OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)) in Advanced Industrial Biotechnology | The University of Osaka · in Osaka summer 2027 · supervised by Prof. Masahiro Kino-oka {UNLOCKS 2027}
 - **Jun – Dec 2025** · Data Scientist, Research & Development | [SimpliSolve](https://simplisolve.us/) (remote) · promoted from Junior Data Scientist
 - **Feb – Jun 2025** · Genomics Intern | Genereveal (remote)
