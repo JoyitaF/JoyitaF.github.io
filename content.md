@@ -48,7 +48,7 @@ Two things can look unrelated until you find the subspace they share. I look for
 > [About OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)
 
 > **Oct 2026** · New paper in Receptors!
-> It asks how structurally precise AI co-folded GPCR models need to be to reproduce ligand-specific elastic network dynamics.
+> Can AI co-folded structures tell ligands apart by how the receptor moves? Not yet.
 > [Paper](https://doi.org/10.3390/receptors5040032)
 
 - **Jul 2026** · Awarded the [Chula LINK Scholarship](https://www.inter.chula.ac.th/funding-opportunity/39448/) (full tuition and living stipend).

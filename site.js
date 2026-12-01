@@ -316,9 +316,9 @@
         var wait = (i === n - 1 && d.links.length) ? 6000 : 2800;
         hold = setTimeout(function () { go((i + 1) % n); }, wait);
       }
-      function done() { clearInterval(timer); typing = false; tx.textContent = d.pages[i]; if (i > 0) menu(); }
+      function done() { clearInterval(timer); typing = false; tx.textContent = d.pages[i]; menu(); }
       function go(k) {
-        clearInterval(timer); clearTimeout(hold); closeMenu();
+        clearInterval(timer); clearTimeout(hold);
         i = k; mark();
         var s = d.pages[i], c = 0; tx.textContent = ''; typing = true;
         timer = setInterval(function () { tx.textContent = s.slice(0, ++c); if (c >= s.length) done(); }, 26);
