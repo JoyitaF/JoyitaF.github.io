@@ -290,7 +290,7 @@
       wrap.innerHTML = '<span class="name" aria-hidden="true">' + esc(who) + '</span>' +
         '<div class="dlg"' + (many ? ' tabindex="0" role="button" aria-label="' + esc((d.date ? d.date + ': ' : '') + d.pages.join(' ')) + '"' : '') + '>' +
         '<div class="dlg-in"><span class="dd">' + esc(d.date.toUpperCase()) + (first ? '<span class="new">NEW</span>' : '') + '</span>' +
-        '<span class="tx"></span>' + (many ? '<span class="arr" aria-hidden="true">MORE ▼</span>' : '') +
+        '<span class="tx"></span>' + (n > 1 ? '<span class="arr" aria-hidden="true">MORE ▼</span>' : '') +
         (n > 1 ? '<span class="dots" aria-hidden="true">' + d.pages.map(function () { return '<i></i>'; }).join('') + '</span>' : '') + '</div></div>';
       slot.replaceWith(wrap);
       var box = wrap.querySelector('.dlg'), tx = wrap.querySelector('.tx'), arr = wrap.querySelector('.arr');
@@ -325,7 +325,7 @@
       }
       function next() {
         if (typing) return done();
-        if (n === 1) { if (wrap.querySelector('.choice')) closeMenu(); else menu(); return; }
+        if (n === 1) { menu(); return; }
         go((i + 1) % n);
       }
       box.addEventListener('click', next);
