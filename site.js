@@ -335,7 +335,7 @@
       if (!many) return;
       if (n === 1) {
         var shown = false;
-        function once() { if (!shown) { shown = true; setTimeout(menu, 2200); } }
+        function once() { if (!shown) { shown = true; setTimeout(menu, 900); } }
         if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) once(); }, { threshold: 0.6 }).observe(wrap); else once();
         return;
       }
