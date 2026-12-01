@@ -41,7 +41,7 @@ Two things can look unrelated until you find the subspace they share. I look for
 ## News
 
 > **Nov 2026** · Preprint out on bioRxiv! AlphaFold2 recovers selected GPCR motion features but misses the conformational distributions that molecular dynamics samples.
-> Want to take a look?
+> Can a structure predictor tell you how a receptor moves? Only partly.
 > [Preprint](https://doi.org/10.64898/2026.11.27.769717) [Code](https://github.com/JoyitaF/gpcr-af2-md-ensembles) [Data](https://doi.org/10.5281/zenodo.24592084)
 
 > **Dec 2026** · I'm going to Osaka in summer 2027 for my exchange certificate program at Osaka University! UOsaka ASEAN Campus Scholarship.

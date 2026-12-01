@@ -316,7 +316,7 @@
         var wait = (i === n - 1 && d.links.length) ? 6000 : 2800;
         hold = setTimeout(function () { go((i + 1) % n); }, wait);
       }
-      function done() { clearInterval(timer); typing = false; tx.textContent = d.pages[i]; if (i === n - 1) menu(); schedule(); }
+      function done() { clearInterval(timer); typing = false; tx.textContent = d.pages[i]; if (i > 0) menu(); }
       function go(k) {
         clearInterval(timer); clearTimeout(hold); closeMenu();
         i = k; mark();
@@ -340,7 +340,7 @@
         return;
       }
       var started = false;
-      function onView(v) { visible = v; if (v && !started) { started = true; hold = setTimeout(function () { go(1); }, 2200); } else if (v) schedule(); else clearTimeout(hold); }
+      function onView(v) { visible = v; if (v && !started) { started = true; if (d.links.length) setTimeout(function () { if (i === 0) menu(); }, 900); } }
       if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { onView(e[0].isIntersecting); }, { threshold: 0.6 }).observe(wrap);
       else onView(true);
     });
