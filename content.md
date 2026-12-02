@@ -75,8 +75,8 @@ Two things can look unrelated until you find the subspace they share. I look for
 
 - **Jan 2026 – Aug 2027** · MSc, [Bioinformatics & Computational Biology](https://www.bioinfo.cuii.chula.ac.th/en/people/student/joyita-faruk/) | Chulalongkorn University
 - **2026 – 2027** · Exchange certificate ([OUICP](https://www.osaka-u.ac.jp/en/international/action/asean/osaka-university-international-certificate-program)) in Advanced Industrial Biotechnology | The University of Osaka · in Osaka summer 2027 · supervised by Prof. Masahiro Kino-oka {UNLOCKS 2027}
-- **Jun – Dec 2025** · Data Scientist, Research & Development | [SimpliSolve](https://simplisolve.us/) (remote) · promoted from Junior Data Scientist
-- **Feb – Jun 2025** · Genomics Intern | Genereveal (remote)
+- **Jun – Dec 2025** · Data Scientist, Research & Development | [SimpliSolve LLC](https://simplisolve.us/) (remote) · promoted from Junior Data Scientist
+- **Feb – Jun 2025** · Genomics Intern | [Geval Inc.](https://gevalgenomics.com/) (remote)
 - **2019 – 2024** · BSc, Computer Science (minor in Media and Communication) | [Independent University, Bangladesh](https://iub.ac.bd/) ([graduate list, p. 115](https://iub.ac.bd/document/26th-convocation_graduate-list-compressed-68c546c1-ca7d-4d2b-be9f-6797902e5487.pdf#page=115))
 
 ## Honors
